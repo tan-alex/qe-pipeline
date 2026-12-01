@@ -1,0 +1,42 @@
+url: https://tan-alex.github.io/qe-pipeline/
+template:
+  bootstrap: 5
+
+reference:
+  - title: GPT pipeline
+    contents:
+      - set_api_key
+      - call_gpt
+      - contextify
+      - brainstorm_codes
+      - draft_regexes
+      - apply_regexes
+      - evaluate_regex_hits
+  - title: Parsing transcripts
+    contents:
+      - process_files
+      - process_pdfs_dynamic
+      - extract_text_from_pdf_dynamic
+      - detect_document_structure
+      - extract_text_from_file
+      - parse_title
+  - title: Sampling and metrics
+    contents:
+      - derive
+      - derive_nle
+      - metric_range
+      - metrics_range
+      - range_est
+      - hyper_range
+      - calculate_metrics
+      - bootstrap_metrics
+      - baserate_est
+      - starts_with("ps_")
+      - p_diff
+      - n_diff
+      - n_diff_range
+  - title: ENA and app
+    contents:
+      - move_nodes_to_unit_circle_vertically
+      - run_app
+      - df

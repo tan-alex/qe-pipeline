@@ -1,0 +1,128 @@
+---
+title: "Getting started"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Getting started}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+has_ena <- requireNamespace("rENA", quietly = TRUE)
+```
+
+This walks through the pipeline on RescuShell, a set of chat logs from a virtual
+engineering internship where students design an exoskeleton for rescue workers.
+The data ships with the package, along with a codebook and regex list that GPT
+drafted for it, so everything below except the GPT steps runs offline.
+
+```{r}
+library(QEPipeline)
+
+dir <- system.file("extdata/RescuShell", package = "QEPipeline")
+data_file <- file.path(dir, "RSdata.csv")
+codebook_file <- file.path(dir, "codebook.xlsx")
+regex_file <- file.path(dir, "regex_list.xlsx")
+```
+
+## 1. Draft a codebook and regexes with GPT
+
+These steps call the OpenAI API, so they need a key. Any OpenAI-compatible
+endpoint works through the `qepipeline.model` and `qepipeline.base_url` options.
+
+```{r, eval = FALSE}
+set_api_key("YOUR_KEY")
+options(qepipeline.model = "gpt-4o")
+
+context <- "Chat logs from RescuShell, a virtual internship where engineering students
+design an exoskeleton for rescue workers while balancing requests from consultants."
+
+brainstorm_codes(data_file, "text", context, output_file = "codebook.xlsx")
+
+draft_regexes(
+  file_path = data_file,
+  text_column = "text",
+  codebook_file = "codebook.xlsx",
+  dictionary_file = "regex_list.xlsx",
+  context = context
+)
+```
+
+Review both files before moving on. The codebook and regex list used below are
+the ones GPT drafted for this data.
+
+```{r}
+readxl::read_excel(codebook_file)
+head(readxl::read_excel(regex_file))
+```
+
+## 2. Code the data
+
+```{r}
+coded <- apply_regexes(data_file, "text", regex_file, output_file = tempfile(fileext = ".xlsx"))
+```
+
+## 3. Check the codes
+
+Before trusting a code, a person should rate a sample of lines. `derive()` shows
+what the error rates you will accept mean for precision, recall and kappa, and
+`ps_kappa()` gives the sample size needed to show kappa is above a threshold.
+
+```{r}
+base_rate <- mean(coded$DesignProcess)
+derive(list(b1 = base_rate, FDR = 0.05, FOR = 0.05))[c("precision", "recall", "kappa")]
+ps_kappa(0.65, base_rate)
+```
+
+`run_app()` opens a Shiny app for doing the rating itself.
+
+## 4. Epistemic Network Analysis
+
+Build an ENA model with a means rotation between the two game conditions, then
+move the nodes onto a circle so the vertical spread is easier to read.
+
+```{r, eval = has_ena}
+codes <- unique(readxl::read_excel(regex_file)$code)
+coded <- as.data.frame(coded)
+
+acc <- rENA::ena.accumulate.data(
+  units = coded[, c("Condition", "UserName")],
+  conversation = coded[, c("Condition", "GroupName")],
+  codes = coded[, codes],
+  window.size.back = 4
+)
+set <- rENA::ena.make.set(
+  acc,
+  rotation.by = rENA::ena.rotate.by.mean,
+  rotation.params = list(
+    acc$meta.data$Condition == "FirstGame",
+    acc$meta.data$Condition == "SecondGame"
+  )
+)
+set <- move_nodes_to_unit_circle_vertically(set)
+```
+
+```{r, eval = has_ena, fig.width = 6, fig.height = 6}
+nodes <- as.data.frame(set$rotation$nodes)
+units <- as.data.frame(set$model$centroids)
+first <- set$meta.data$Condition == "FirstGame"
+r <- max(sqrt(nodes$MR1^2 + nodes$SVD2^2))
+scale <- r / max(abs(c(units$MR1, units$SVD2)))
+
+plot(nodes$MR1, nodes$SVD2, pch = 19, asp = 1,
+     xlim = c(-r, r) * 1.3, ylim = c(-r, r) * 1.2, xlab = "MR1", ylab = "SVD2")
+symbols(0, 0, circles = r, add = TRUE, inches = FALSE, fg = "grey")
+text(nodes$MR1, nodes$SVD2, nodes$code, pos = 3, cex = 0.7)
+points(units$MR1 * scale, units$SVD2 * scale, col = ifelse(first, "red", "blue"), cex = 0.6)
+legend("bottomright", c("First game", "Second game"), col = c("red", "blue"), pch = 1, bty = "n")
+```
+
+Centroids are scaled up to the size of the circle so both fit on one plot.
+
+## Parsing your own transcripts
+
+For interview or focus group transcripts in PDF or text form, `process_files()`
+and `process_pdfs_dynamic()` turn them into a table with one row per speaker
+turn, and `contextify()` summarizes a study description into context for the
+GPT prompts.

@@ -1,9 +1,0 @@
-The dataset named "Latino National Survey (LNS) Focus Group Data, 2006" was led by a team of six principal investigators. The data consists of results from 15 focus groups, involving over 150 participants based in nine cities across eight states, primarily examining the experience and opinions of Latino residents in the United States. Both foreign-born (legal and undocumented immigrants) and native-born Latinos are represented in the study.
-
-The topics covered in these focus groups include community, language, discrimination, ties to countries of origin, and various social and cultural factors. The purpose of this study is to provide more extensive data beyond what can be obtained from conventional interview approaches and to offer key insights into the thoughts, reasoning, and motivations of Latino residents.
-
-The data link and distribution is managed by the Inter-university Consortium for Political and Social Research. The geographical coverage of the survey spans across numerous states in the U.S. It was funded by many institutions including Ford Foundation, Russell Sage Foundation, and National Science Foundation amongst others. 
-
-The data collection took place from November 17, 2005, to August 4, 2006. The project is related to other studies such as ICPSR study 24502: Latino National Survey (LNS) -- New England, 2006 and ICPSR STUDY 6841: LATINO NATIONAL POLITICAL SURVEY, 1989-1990, all centered around Latino-related topics.
-
-The dataset does not clearly describe the sample details. The selection of states was based on the overall size of the Latino/Hispanic population residing in each state, with an attempt to include states with emerging populations. States included ranged from those with the 12th and 14th largest Latino populations to those without lengthy histories of significant Latino populations. The unit of observation is the individual.

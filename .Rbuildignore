@@ -2,3 +2,8 @@
 ^\.Rproj\.user$
 ^QEPipeline_old$
 ^\.virtual_documents$
+^\.github$
+^_pkgdown\.yml$
+^docs$
+^pkgdown$
+^README\.html$
