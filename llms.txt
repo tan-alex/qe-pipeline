@@ -1,0 +1,186 @@
+# QEPipeline
+
+[![R-CMD-check](https://github.com/tan-alex/qe-pipeline/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/tan-alex/qe-pipeline/actions/workflows/R-CMD-check.yaml)
+
+**QEPipeline** is an R package that automates qualitative coding for
+Quantitative Ethnography. It is meant for people with little experience
+in qualitative coding, and makes it quick to analyze focus group
+interviews, customer feedback and similar text.
+
+It uses GPT to: - **Parse** interview transcripts into a table with one
+row per speaker turn. - **Summarize context** from any documentation
+about the data. - **Draft a codebook** of qualitative codes for the data
+and research questions. - **Draft regexes** for each code, which are
+then applied to code the data.
+
+It also includes: - **Sampling statistics** for checking codes against a
+human rater (from Shaffer & Cai’s *Perfect Sampling*). - **LDA topic
+modeling** for exploring the data before drafting a codebook. - **ENA
+support**, including k-means clustering of units and moving nodes onto a
+circle after a means rotation. - **A Shiny app** that covers drafting
+and applying regexes, sample size calculations, code validation and
+plausibility checks.
+
+## Installation
+
+``` r
+
+# install.packages("remotes")
+remotes::install_github("tan-alex/qe-pipeline")
+```
+
+## Usage
+
+``` r
+
+library(QEPipeline)
+set_api_key("YOUR_KEY")
+
+context <- contextify("study_description.html")
+brainstorm_codes("data.csv", "text", context, output_file = "codebook.xlsx")
+
+# Review codebook.xlsx, then
+draft_regexes("data.csv", "text", "codebook.xlsx", dictionary_file = "regex_list.xlsx", context = context)
+
+# Review regex_list.xlsx, then
+coded <- apply_regexes("data.csv", "text", "regex_list.xlsx", output_file = "coded_data.xlsx")
+
+# Or do all of this in the app
+run_app()
+```
+
+The model defaults to `gpt-4o`. To use another model or any
+OpenAI-compatible provider:
+
+``` r
+
+options(qepipeline.model = "gpt-4o-mini", qepipeline.base_url = "https://api.openai.com/v1")
+```
+
+See the [getting started
+guide](https://tan-alex.github.io/qe-pipeline/articles/QEPipeline.html)
+for a full walkthrough on the RescuShell data, from regexes to an ENA
+model.
+
+## Example data
+
+The RescuShell data in `inst/extdata/RescuShell/` is the example dataset
+from [rENA](https://cran.r-project.org/package=rENA). It comes with a
+GPT-drafted codebook and regex list.
+
+The package was first built on the Latino National Survey Focus Group
+Data, 2006 ([ICPSR 29601](https://doi.org/10.3886/ICPSR29601.v1)). ICPSR
+terms don’t allow redistribution, so those transcripts aren’t in this
+repo, but you can download the public-use PDFs from ICPSR and parse them
+with
+[`process_pdfs_dynamic()`](https://tan-alex.github.io/qe-pipeline/reference/process_pdfs_dynamic.md).
+
+## Authors
+
+Alexander Tan, with contributions from
+[ashiqwisc](https://github.com/ashiqwisc). The sampling and metric range
+functions are by Zhiqiang Cai.
+
+## License
+
+GPL-3. See [LICENSE](https://tan-alex.github.io/qe-pipeline/LICENSE).
+
+# Package index
+
+## GPT pipeline
+
+- [`set_api_key()`](https://tan-alex.github.io/qe-pipeline/reference/set_api_key.md)
+  : Set the GPT API Key
+- [`call_gpt()`](https://tan-alex.github.io/qe-pipeline/reference/call_gpt.md)
+  : Call the GPT API
+- [`contextify()`](https://tan-alex.github.io/qe-pipeline/reference/contextify.md)
+  : Extracts and summarizes dataset descriptions for qualitative coding
+- [`brainstorm_codes()`](https://tan-alex.github.io/qe-pipeline/reference/brainstorm_codes.md)
+  : Brainstorm Qualitative Codes for Epistemic Network Analysis
+  (Codebook Output)
+- [`draft_regexes()`](https://tan-alex.github.io/qe-pipeline/reference/draft_regexes.md)
+  : Draft a Regex Dictionary Using GPT (XLSX Output)
+- [`apply_regexes()`](https://tan-alex.github.io/qe-pipeline/reference/apply_regexes.md)
+  : Apply a Regex Dictionary to Data
+- [`evaluate_regex_hits()`](https://tan-alex.github.io/qe-pipeline/reference/evaluate_regex_hits.md)
+  : Evaluate Regex Hits for Each Code
+
+## Parsing transcripts
+
+- [`process_files()`](https://tan-alex.github.io/qe-pipeline/reference/process_files.md)
+  : Process multiple files and compile extracted text.
+- [`process_pdfs_dynamic()`](https://tan-alex.github.io/qe-pipeline/reference/process_pdfs_dynamic.md)
+  : Process multiple PDF files with dynamic structure detection.
+- [`extract_text_from_pdf_dynamic()`](https://tan-alex.github.io/qe-pipeline/reference/extract_text_from_pdf_dynamic.md)
+  : Extract and structure text from a PDF file with dynamic structure
+  detection.
+- [`detect_document_structure()`](https://tan-alex.github.io/qe-pipeline/reference/detect_document_structure.md)
+  : Detect document structure using GPT.
+- [`extract_text_from_file()`](https://tan-alex.github.io/qe-pipeline/reference/extract_text_from_file.md)
+  : Extract and structure text from a file.
+- [`parse_title()`](https://tan-alex.github.io/qe-pipeline/reference/parse_title.md)
+  : Parse title from header.
+
+## Sampling and metrics
+
+- [`derive()`](https://tan-alex.github.io/qe-pipeline/reference/derive.md)
+  : Derive Classification Metrics from Known Quantities using formulas
+- [`derive_nle()`](https://tan-alex.github.io/qe-pipeline/reference/derive_nle.md)
+  : Derive Classification Metrics from Known Quantities using nle
+- [`metric_range()`](https://tan-alex.github.io/qe-pipeline/reference/metric_range.md)
+  : Derive the Range of a Classification Metric from Known Quantities
+- [`metrics_range()`](https://tan-alex.github.io/qe-pipeline/reference/metrics_range.md)
+  : Estimate the range of classification metrics
+- [`range_est()`](https://tan-alex.github.io/qe-pipeline/reference/range_est.md)
+  : Estimate the Range of a Statistic from a Sample Contingency Matrix
+- [`hyper_range()`](https://tan-alex.github.io/qe-pipeline/reference/hyper_range.md)
+  : Estimate Confidence Interval for Proportion of Positives in
+  Population
+- [`calculate_metrics()`](https://tan-alex.github.io/qe-pipeline/reference/calculate_metrics.md)
+  : Calculate Classification Metrics
+- [`bootstrap_metrics()`](https://tan-alex.github.io/qe-pipeline/reference/bootstrap_metrics.md)
+  : Estimate confidence interval and standard error of classification
+  metrics from one sample.
+- [`baserate_est()`](https://tan-alex.github.io/qe-pipeline/reference/baserate_est.md)
+  : Baserate estimate
+- [`ps_est_kappa()`](https://tan-alex.github.io/qe-pipeline/reference/ps_est_kappa.md)
+  : Perfect sample for kappa estimate
+- [`ps_est_proportion()`](https://tan-alex.github.io/qe-pipeline/reference/ps_est_proportion.md)
+  : Perfect sample proportion estimate
+- [`ps_kappa()`](https://tan-alex.github.io/qe-pipeline/reference/ps_kappa.md)
+  : Perfect sample size for kappa test
+- [`ps_proportion()`](https://tan-alex.github.io/qe-pipeline/reference/ps_proportion.md)
+  : Perfect sample size for proportion test
+- [`p_diff()`](https://tan-alex.github.io/qe-pipeline/reference/p_diff.md)
+  : Estimate p-value of a metric for from two group samples
+- [`n_diff()`](https://tan-alex.github.io/qe-pipeline/reference/N_Diff.md)
+  : Estimate p-value of a metric for from two group samples
+- [`n_diff_range()`](https://tan-alex.github.io/qe-pipeline/reference/n_diff_range.md)
+  : Sample Size Estimation for Group Metric Differences
+
+## Topics and clusters
+
+- [`lda_topics()`](https://tan-alex.github.io/qe-pipeline/reference/lda_topics.md)
+  : Find topics with LDA
+- [`describe_topics()`](https://tan-alex.github.io/qe-pipeline/reference/describe_topics.md)
+  : Describe LDA topics as text
+- [`cluster_units()`](https://tan-alex.github.io/qe-pipeline/reference/cluster_units.md)
+  : Cluster ENA units with k-means
+- [`plot_clusters()`](https://tan-alex.github.io/qe-pipeline/reference/plot_clusters.md)
+  : Plot clustered ENA units in 3D
+
+## ENA and app
+
+- [`move_nodes_to_unit_circle_vertically()`](https://tan-alex.github.io/qe-pipeline/reference/move_nodes_to_unit_circle_vertically.md)
+  : Move ENA nodes onto a circle
+- [`run_app()`](https://tan-alex.github.io/qe-pipeline/reference/run_app.md)
+  : Run the QEPipeline app
+- [`df`](https://tan-alex.github.io/qe-pipeline/reference/df.md) :
+  Formula data: df
+
+# Articles
+
+### All vignettes
+
+- [Getting
+  started](https://tan-alex.github.io/qe-pipeline/articles/QEPipeline.md):
