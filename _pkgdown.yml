@@ -35,6 +35,12 @@ reference:
       - p_diff
       - n_diff
       - n_diff_range
+  - title: Topics and clusters
+    contents:
+      - lda_topics
+      - describe_topics
+      - cluster_units
+      - plot_clusters
   - title: ENA and app
     contents:
       - move_nodes_to_unit_circle_vertically

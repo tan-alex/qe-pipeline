@@ -1,7 +1,7 @@
 Package: QEPipeline
 Type: Package
 Title: Qualitative Coding Pipeline for Quantitative Ethnography
-Version: 1.1.0
+Version: 1.2.0
 Authors@R: c(
     person("Alexander", "Tan", email = "356123907+tan-alex@users.noreply.github.com", role = c("aut", "cre")),
     person("ashiqwisc", role = "ctb"),
@@ -39,6 +39,10 @@ Imports:
     DT
 Suggests:
     rENA,
+    plotly,
+    slam,
+    tm,
+    topicmodels,
     testthat (>= 3.0.0),
     knitr,
     rmarkdown,

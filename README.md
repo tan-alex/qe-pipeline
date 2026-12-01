@@ -12,7 +12,8 @@ It uses GPT to:
 
 It also includes:
 - **Sampling statistics** for checking codes against a human rater (from Shaffer & Cai's *Perfect Sampling*).
-- **ENA support**, including moving nodes onto a circle after a means rotation.
+- **LDA topic modeling** for exploring the data before drafting a codebook.
+- **ENA support**, including k-means clustering of units and moving nodes onto a circle after a means rotation.
 - **A Shiny app** that covers drafting and applying regexes, sample size calculations, code validation and plausibility checks.
 
 ## Installation

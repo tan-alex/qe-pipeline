@@ -26,7 +26,17 @@ codebook_file <- file.path(dir, "codebook.xlsx")
 regex_file <- file.path(dir, "regex_list.xlsx")
 ```
 
-## 1. Draft a codebook and regexes with GPT
+## 1. Look for topics
+
+An LDA topic model gives a quick sense of what the data is about. `describe_topics()`
+turns the topics into text that can be added to the context for GPT.
+
+```{r, eval = requireNamespace("topicmodels", quietly = TRUE)}
+topics <- lda_topics(read.csv(data_file), "text", k = 5, seed = 1)
+cat(describe_topics(topics))
+```
+
+## 2. Draft a codebook and regexes with GPT
 
 These steps call the OpenAI API, so they need a key. Any OpenAI-compatible
 endpoint works through the `qepipeline.model` and `qepipeline.base_url` options.
@@ -57,13 +67,13 @@ readxl::read_excel(codebook_file)
 head(readxl::read_excel(regex_file))
 ```
 
-## 2. Code the data
+## 3. Code the data
 
 ```{r}
 coded <- apply_regexes(data_file, "text", regex_file, output_file = tempfile(fileext = ".xlsx"))
 ```
 
-## 3. Check the codes
+## 4. Check the codes
 
 Before trusting a code, a person should rate a sample of lines. `derive()` shows
 what the error rates you will accept mean for precision, recall and kappa, and
@@ -77,7 +87,7 @@ ps_kappa(0.65, base_rate)
 
 `run_app()` opens a Shiny app for doing the rating itself.
 
-## 4. Epistemic Network Analysis
+## 5. Epistemic Network Analysis
 
 Build an ENA model with a means rotation between the two game conditions, then
 move the nodes onto a circle so the vertical spread is easier to read.
@@ -119,6 +129,19 @@ legend("bottomright", c("First game", "Second game"), col = c("red", "blue"), pc
 ```
 
 Centroids are scaled up to the size of the circle so both fit on one plot.
+
+## 6. Cluster the units
+
+`cluster_units()` runs k-means on each unit's connection weights (or on its
+position in the ENA space), and `plot_clusters()` shows the result in 3D.
+
+```{r, eval = has_ena}
+clusters <- cluster_units(set, k = 2, seed = 123)
+table(clusters$Condition, clusters$cluster)
+```
+
+To add the clusters to your own metadata, join on the unit columns, e.g.
+`merge(metadata, clusters[c("UserName", "cluster")], by = "UserName")`.
 
 ## Parsing your own transcripts
 
