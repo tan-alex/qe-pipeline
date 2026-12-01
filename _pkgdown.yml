@@ -12,6 +12,12 @@ reference:
       - draft_regexes
       - apply_regexes
       - evaluate_regex_hits
+  - title: Classifier
+    contents:
+      - label_sample
+      - train_classifier
+      - classify
+      - compare_codes
   - title: Parsing transcripts
     contents:
       - process_files

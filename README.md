@@ -11,6 +11,7 @@ It uses GPT to:
 - **Draft regexes** for each code, which are then applied to code the data.
 
 It also includes:
+- **An optional BERT classifier** trained on GPT pre-labels that a person has corrected, as an alternative to regexes.
 - **Sampling statistics** for checking codes against a human rater (from Shaffer & Cai's *Perfect Sampling*).
 - **LDA topic modeling** for exploring the data before drafting a codebook.
 - **ENA support**, including k-means clustering of units and moving nodes onto a circle after a means rotation.

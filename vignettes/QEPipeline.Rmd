@@ -73,6 +73,28 @@ head(readxl::read_excel(regex_file))
 coded <- apply_regexes(data_file, "text", regex_file, output_file = tempfile(fileext = ".xlsx"))
 ```
 
+### Or train a classifier
+
+Regexes are cheap and easy to read, but miss phrasing they don't list. A
+fine-tuned BERT-style model is another option, and once trained it codes data
+locally at no cost per line. GPT pre-labels a sample, a person corrects it, and
+the model learns from the corrected labels. This needs Python with `torch` and
+`transformers`.
+
+```{r, eval = FALSE}
+data <- read.csv(data_file)
+label_sample(data, "text", codebook_file, n = 500, output_file = "labels.xlsx")
+
+# Correct labels.xlsx by hand, then
+fit <- train_classifier("labels.xlsx", "text", model = "microsoft/deberta-v3-small")
+fit$agreement  # kappa against the held-out human labels
+
+coded <- classify(data, "text", fit$model_dir)
+```
+
+`compare_codes()` gives the same agreement table for any two sets of codes, such
+as regex codes against a person's.
+
 ## 4. Check the codes
 
 Before trusting a code, a person should rate a sample of lines. `derive()` shows
