@@ -1,8 +1,0 @@
-list(`Family Structure` = "Indicates the presence of reference to the respondent's family structure or composition, such as mentions of parents, siblings, children, or other relatives", 
-    `Residential History` = "Indicates any mention of where the respondent lives or has lived, such as cities, neighborhoods, or types of housing", 
-    Employment = "Indicates any mention of the respondent's job or work experience, including roles, tasks, or company context", 
-    `Diversity and Discrimination` = "Mentions of race, ethnicity, or experiences of discrimination or inequality in the workplace or broader society", 
-    Transportation = "Any reference to transport modalities or challenges relayed to commuting or moving around the city", 
-    Education = "The presence of references or mentions to education, such as schooling experience, views on education, or education as a societal issues", 
-    `Social Networks` = "References to respondent's friendships and social relationships", 
-    `Perception of Ethnicity Impact on Opportunities` = "Any mention or suggestion that opportunities or outcomes might be influenced by the respondent's ethnicity")

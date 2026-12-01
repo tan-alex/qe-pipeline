@@ -1,0 +1,56 @@
+
+/* Reduce the height of input elements */
+input, .shiny-input-container {
+  margin-bottom: 5px;
+  padding: 5px;
+}
+
+/* Adjust the height of slider inputs */
+.irs-bar, .irs-bar-edge, .irs-single, .irs-grid-pol {
+  height: 15px;
+}
+
+/* Adjust the height of numeric input */
+input[type="number"] {
+  height: 30px;
+}
+
+
+
+.irs-slider {
+  height: 10px; /* Adjust this value as needed */
+  width: 10px;  /* Adjust this value as needed */
+}
+
+.irs {
+  height: 20px; /* Adjust this value as needed */
+}
+
+.text-box {
+  border: 1px solid #ccc;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 5px;
+  background-color: #f9f9f9;
+}
+
+.rated-items-count {
+  margin-left: 20px;
+  font-size: 18px;
+  vertical-align: middle;
+}
+
+.grey-out-columns th:last-child,
+.grey-out-columns td:last-child,
+.grey-out-columns th:nth-last-child(2),
+.grey-out-columns td:nth-last-child(2) {
+  background-color: #f0f0f0;
+  color: #a0a0a0;
+}
+
+.shiny-notification {
+  position: fixed;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+}

@@ -17,7 +17,5 @@ QEPipeline_old/
 inst/extdata/FocusGroup/*.pdf
 vignettes/parsed_data.*
 
-# Pipeline outputs
-inst/shiny_pipeline/generated items/*.xlsx
-inst/shiny_pipeline/generated items/coded_data.csv
 vignettes/RS_GPT_Coded.xlsx
+docs/
