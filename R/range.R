@@ -53,7 +53,7 @@
 #'
 #' The range function takes a pair of metrics and determines the range of another metic.
 
-#' @name range
+#' @name metric_range
 #' @param inputs a list of two classification metrics
 #' @param v a metric name for which the range will be computed
 #' @return min and max of the range of v
@@ -65,9 +65,9 @@
 #' @author
 #' Zhiqiang Cai
 #' @examples
-#' range(list(baserate=0.1,precision=0.85),"kappa")
+#' metric_range(list(baserate=0.1,precision=0.85),"kappa")
 #' @export
-range<-function(inputs,v)
+metric_range<-function(inputs,v)
 {
   # load formulas
   #df = range_formulas()

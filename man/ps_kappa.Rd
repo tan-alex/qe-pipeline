@@ -9,15 +9,13 @@ ps_kappa(kappa0, baserate, N = 0, allowed_errors = 0, alpha = 0.05)
 \arguments{
 \item{kappa0}{a kappa value to be tested, x should be in the range between 0 and 1}
 
+\item{baserate}{classifier base rate}
+
 \item{N}{population size, default=0 (indicating infinite size)}
 
 \item{allowed_errors}{maximum number of items that are out of the proportion under consideration}
 
 \item{alpha}{significance level, default=0.05, only value between 0.001 and 0.1 is accepted.}
-
-\item{kappa1}{an alternative proportion value for computing power,
-should be a value between x0 and 1.
-When the value is outside the range of (x0,1), x1=(x0+1)/2 is used.}
 }
 \value{
 n: perfect sample size

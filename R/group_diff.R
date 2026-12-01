@@ -47,8 +47,8 @@ p_diff<-function(cm1,cm2,n_sample=0,metric,n_set=0,n_bootstrap = 1000,alpha=0.05
   n2 = floor(n2*r)
   n_set_1 = floor(n_set*n1/(n1+n2))
   n_set_2 = floor(n_set*n2/(n1+n2))
-  x1 = qestats::bootstrap_metrics (cm1, n1,metric, n_set_1,n_bootstrap, conf_level = 1-alpha)
-  x2 = qestats::bootstrap_metrics (cm2, n2,metric,n_set_2, n_bootstrap, conf_level = 1-alpha)
+  x1 = bootstrap_metrics (cm1, n1,metric, n_set_1,n_bootstrap, conf_level = 1-alpha)
+  x2 = bootstrap_metrics (cm2, n2,metric,n_set_2, n_bootstrap, conf_level = 1-alpha)
   m1 =  x1$original_metrics[[metric]]
   m2 = x2$original_metrics[[metric]]
   s1 = x1$se_metrics[[metric]]
@@ -103,7 +103,7 @@ p_diff<-function(cm1,cm2,n_sample=0,metric,n_set=0,n_bootstrap = 1000,alpha=0.05
 n_diff<-function(cm1,cm2,metric,n_set,n_bootstrap = 1000,alpha=0.05)
 {
   n = sum(unlist(cm1))+sum(unlist(cm2))
-  p0 = qestats::p_diff(cm1,cm2,n,metric,n_set,n_bootstrap,alpha)
+  p0 = p_diff(cm1,cm2,n,metric,n_set,n_bootstrap,alpha)
   if(p0<alpha) # metric are already different for the two groups
   {
     return(n)
@@ -115,7 +115,7 @@ n_diff<-function(cm1,cm2,metric,n_set,n_bootstrap = 1000,alpha=0.05)
       return(n_set)
     }else
     {
-      p1 = qestats::p_diff(cm1,cm2,n_set,metric,n_set,n_bootstrap,alpha)
+      p1 = p_diff(cm1,cm2,n_set,metric,n_set,n_bootstrap,alpha)
       if(p1>=alpha) # never different
       {
         return(n_set)
@@ -132,7 +132,7 @@ n_diff<-function(cm1,cm2,metric,n_set,n_bootstrap = 1000,alpha=0.05)
     {
       left = right
       right = 2*right
-      p0 = qestats::p_diff(cm1,cm2,right,metric,n_set,n_bootstrap,alpha)
+      p0 = p_diff(cm1,cm2,right,metric,n_set,n_bootstrap,alpha)
       #cat("\nleft=",left,", right=",right, ", p=",p0)
     }
   }
@@ -140,7 +140,7 @@ n_diff<-function(cm1,cm2,metric,n_set,n_bootstrap = 1000,alpha=0.05)
   while(right-left>1)
   {
     m = ceiling((right+left)/2)
-    p0 = qestats::p_diff(cm1,cm2,m,metric,n_set,n_bootstrap,alpha)
+    p0 = p_diff(cm1,cm2,m,metric,n_set,n_bootstrap,alpha)
     #cat("\nm=",m,", p=",p0)
     if(p0>=alpha)
     {

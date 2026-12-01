@@ -45,7 +45,7 @@ ps_est_kappa<-function(n,baserate,N=0,allowed_errors=0,alpha=0.05)
     return(NA)
   }
   try_accuracy =  tryCatch({
-    result <- qestats::ps_est_proportion(n,N=N,allowed_errors = allowed_errors,alpha=alpha) # Main computation
+    result <- ps_est_proportion(n,N=N,allowed_errors = allowed_errors,alpha=alpha) # Main computation
     list(value = result, error = NULL)  # Wrap successful result
   },
   error = function(e) {
@@ -58,12 +58,12 @@ ps_est_kappa<-function(n,baserate,N=0,allowed_errors=0,alpha=0.05)
   accuracy <- try_accuracy$value
   if(is.null(accuracy))
   {
-    stop(structure(list(message = "Accuracy cannot be determined", code = "E001", value = c(baserate,kappa0)),
+    stop(structure(list(message = "Accuracy cannot be determined", code = "E001", value = c(baserate,n)),
                    class = c("custom_error", "error", "condition")))
   }
   # this accuracy is the lower bound accuracy for the given perfect sample
   try_kappa_range = tryCatch({
-    result <- qestats::range(list(baserate=baserate,accuracy=accuracy),"kappa") # Main computation
+    result <- metric_range(list(baserate=baserate,accuracy=accuracy),"kappa") # Main computation
     list(value = result, error = NULL)  # Wrap successful result
   },
   error = function(e) {

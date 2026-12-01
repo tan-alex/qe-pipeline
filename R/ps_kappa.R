@@ -13,9 +13,7 @@
 
 #' @name ps_kappa
 #' @param kappa0 a kappa value to be tested, x should be in the range between 0 and 1
-#' @param kappa1 an alternative proportion value for computing power,
-#'            should be a value between x0 and 1.
-#'            When the value is outside the range of (x0,1), x1=(x0+1)/2 is used.
+#' @param baserate classifier base rate
 #' @param N population size, default=0 (indicating infinite size)
 #' @param allowed_errors maximum number of items that are out of the proportion under consideration
 #' @param alpha significance level, default=0.05, only value between 0.001 and 0.1 is accepted.
@@ -53,7 +51,7 @@ ps_kappa<-function(kappa0,baserate,N=0,allowed_errors=0,alpha=0.05)
   }
   # for the given baserate and kappa, we need to determine the range of accuracy
   try_accuracy =  tryCatch({
-    result <- qestats::range(list(baserate=baserate,kappa=kappa0),"accuracy") # Main computation
+    result <- metric_range(list(baserate=baserate,kappa=kappa0),"accuracy") # Main computation
     list(value = result, error = NULL)  # Wrap successful result
   },
   error = function(e) {

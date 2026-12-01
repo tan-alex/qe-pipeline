@@ -26,6 +26,7 @@
 #' @author
 #' Zhiqiang Cai
 #' @examples
+#' bootstrap_metrics(list(TP = 50, FP = 10, FN = 5, TN = 435), n_sample = 500, n_bootstrap = 200)
 #' @export
 #'
 bootstrap_metrics <- function(cm,n_sample,metrics=c("b1","b2","precision","recall","accuracy","FDR","FOR","kappa"),n_set=0, n_bootstrap = 1000, conf_level = 0.95) {

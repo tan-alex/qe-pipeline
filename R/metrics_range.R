@@ -27,24 +27,24 @@ metrics_range <- function(tp, fp, fn, tn, N, baserate, alpha = 0.05) {
     tp = b - fp
     fn = FOR * (1 - b)
     tn = 1 - fp - tp - fn
-    m = qestats::calculate_metrics(tp, fp, fn, tn, metrics = metrics)
+    m = calculate_metrics(tp, fp, fn, tn, metrics = metrics)
 
     return(m)
   }
 
   # Estimate lower, mean, and upper of precision (1 - FDR)
-  precision <- qestats::hyper_range(tp, tp + fp, N = N, alpha = alpha)
+  precision <- hyper_range(tp, tp + fp, N = N, alpha = alpha)
   FDR <- list(lower = 1 - precision$upper, mean = 1 - precision$mean, upper = 1 - precision$lower)
 
   # Estimate lower, mean, and upper of 1 - FOR
-  one_minus_FOR <- qestats::hyper_range(tn, fn + tn, N = N, alpha = alpha)
+  one_minus_FOR <- hyper_range(tn, fn + tn, N = N, alpha = alpha)
   FOR <- list(lower = 1 - one_minus_FOR$upper, mean = 1 - one_minus_FOR$mean, upper = 1 - one_minus_FOR$lower)
   # Estimate lower, mean, and upper of precision (1 - FDR) with half alpha
-  precision2 <- qestats::hyper_range(tp, tp + fp, N = N, alpha = alpha/2)
+  precision2 <- hyper_range(tp, tp + fp, N = N, alpha = alpha/2)
   FDR2 <- list(lower = 1 - precision2$upper, mean = 1 - precision2$mean, upper = 1 - precision2$lower)
 
   # Estimate lower, mean, and upper of 1 - FOR with half alpha
-  one_minus_FOR2 <- qestats::hyper_range(tn, fn + tn, N = N, alpha = alpha/2)
+  one_minus_FOR2 <- hyper_range(tn, fn + tn, N = N, alpha = alpha/2)
   FOR2 <- list(lower = 1 - one_minus_FOR2$upper, mean = 1 - one_minus_FOR2$mean, upper = 1 - one_minus_FOR2$lower)
 
   # Find lower, mean, and upper of recall, accuracy, and kappa

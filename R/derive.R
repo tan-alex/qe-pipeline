@@ -122,7 +122,7 @@ derive<-function(inputs)
   target_value = target[[1]]
   # validate input range
   try_range =  tryCatch({
-  result <- range(pair,target_name)  # Main computation
+  result <- metric_range(pair,target_name)  # Main computation
   list(value = result, error = NULL)  # Wrap successful result
 },
 error = function(e) {

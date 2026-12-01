@@ -9,25 +9,9 @@
 #' @importFrom readr read_csv write_csv
 #' @importFrom readxl read_excel
 #' @importFrom writexl write_xlsx
-#' @import openxlsx
-#' @import shiny
-#' @import DT
-#' @import shinydashboard
+#' @importFrom stats phyper pt qhyper quantile sd
 NULL
 
-
 if (getRversion() >= "2.15.1") {
-  utils::globalVariables(c("node_position", "..connection_name"))
-}
-
-.onLoad <- function(libname, pkgname) {
-  required_packages <- c("writexl", "readr", "readxl", "dplyr",
-                         "stringr", "openxlsx", "shiny", "DT", "shinydashboard")
-
-  missing_packages <- required_packages[!(required_packages %in% installed.packages()[, "Package"])]
-
-  if (length(missing_packages) > 0) {
-    message("Installing missing packages: ", paste(missing_packages, collapse = ", "))
-    install.packages(missing_packages)
-  }
+  utils::globalVariables(c("..connection_name", "df"))
 }

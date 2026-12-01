@@ -82,6 +82,7 @@
 
 #'
 #' @name derive_nle
+#' @export
 #' @param x a list of three independent classification metrics
 #' @return list of all classification metrics if input is valid, null otherwise.
 #' @references
@@ -120,7 +121,7 @@ derive_nle <- function(x) {
   invalid_names = setdiff(x_names, valid_names)
   code=1
   # Define the maximally 3-dependent sets
-  file_path <- system.file("extdata", "invalid_triplets.csv", package = "qestats")
+  file_path <- system.file("extdata", "invalid_triplets.csv", package = "QEPipeline")
   invalid_triplets <- utils::read.csv(file_path,stringsAsFactors = FALSE)
   is_invalid_triplet <- function(invalid_triplets, triplet) {
     # Sort each row of the data frame and the triplet

@@ -7,7 +7,7 @@
 set_api_key(key)
 }
 \arguments{
-\item{key}{A string containing your GPT API key.}
+\item{key}{A string containing your API key.}
 }
 \description{
 Stores the provided API key in the session environment for later use.

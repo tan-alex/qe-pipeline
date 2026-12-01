@@ -2,22 +2,26 @@
 % Please edit documentation in R/VerticalCircle.R
 \name{move_nodes_to_unit_circle_vertically}
 \alias{move_nodes_to_unit_circle_vertically}
-\title{Move nodes to the edge of a circle by scaling vertical component - intended to be used for Means Rotation.
-Creates a circle with a radius equal to the maximum absolute x-coordinate of the nodes, and scales the nodes vertically to land on the circle, holding x-coordinate constant.}
+\title{Move ENA nodes onto a circle}
 \usage{
-move_nodes_to_unit_circle_vertically(set, dimension_name_1, dimension_name_2)
+move_nodes_to_unit_circle_vertically(
+  set,
+  dimension_name_1 = NULL,
+  dimension_name_2 = NULL
+)
 }
 \arguments{
-\item{set}{The ENA set object containing node positions and connections.}
+\item{set}{An ENA set from `rENA::ena.make.set()`.}
 
-\item{dimension_name_1}{The name of the first dimension (e.g., horizontal).}
+\item{dimension_name_1}{The horizontal dimension (default: the first one).}
 
-\item{dimension_name_2}{The name of the second dimension (e.g., vertical).}
+\item{dimension_name_2}{The vertical dimension (default: the second one).}
 }
 \value{
-The modified ENA set with nodes moved to the edge of a circle.
+The ENA set with moved nodes and updated centroids.
 }
 \description{
-Move nodes to the edge of a circle by scaling vertical component - intended to be used for Means Rotation.
-Creates a circle with a radius equal to the maximum absolute x-coordinate of the nodes, and scales the nodes vertically to land on the circle, holding x-coordinate constant.
+Intended for means-rotated models. Draws a circle whose radius is the largest
+node distance from the origin, then moves each node vertically onto the circle,
+keeping its x coordinate. Centroids are recomputed from the new node positions.
 }

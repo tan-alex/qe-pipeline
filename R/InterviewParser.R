@@ -50,7 +50,7 @@ extract_text_from_file <- function(file_path, delimiter, header_size) {
     header <- parse_title(lines[1])
     title <- header$Title
   } else {
-    title <- tools::file_path_sans_ext(basename(pdf_path))
+    title <- tools::file_path_sans_ext(basename(file_path))
   }
 
   text_data <- tibble(Title = character(), Speaker = character(), Text = character())

@@ -38,6 +38,9 @@ For a sample with a contingency matrix cm,
 the confidence interval and standard error are
 estimated using bootstraping method.
 }
+\examples{
+bootstrap_metrics(list(TP = 50, FP = 10, FN = 5, TN = 435), n_sample = 500, n_bootstrap = 200)
+}
 \references{
 Shaffer, D. W., & Cai, Z. (2024, November).
 Perfect Sampling.

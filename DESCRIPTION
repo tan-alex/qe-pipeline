@@ -1,11 +1,18 @@
 Package: QEPipeline
 Type: Package
-Title: Qualitative Epistemic Network Analysis Pipeline
-Version: 1.0.0
-Author: Your Name [aut, cre]
-Maintainer: Your Name <your.email@example.com>
-Description: A comprehensive toolkit for qualitative coding, regex generation, and application using GPT integration. Supports data parsing, codebook creation, regex dictionary generation, and application within a Shiny app framework for Epistemic Network Analysis (ENA).
-License: MIT + file LICENSE
+Title: Qualitative Coding Pipeline for Quantitative Ethnography
+Version: 1.1.0
+Authors@R: c(
+    person("Alexander", "Tan", email = "356123907+tan-alex@users.noreply.github.com", role = c("aut", "cre")),
+    person("ashiqwisc", role = "ctb"),
+    person("Zhiqiang", "Cai", role = "ctb", comment = "sampling and metric range functions")
+  )
+Description: Tools for qualitative coding with GPT: parse interview transcripts,
+    summarize context, draft a codebook, generate and apply regex dictionaries,
+    and check code validity with sampling statistics for Epistemic Network Analysis (ENA).
+License: GPL-3 + file LICENSE
+URL: https://github.com/tan-alex/qe-pipeline, https://tan-alex.github.io/qe-pipeline/
+BugReports: https://github.com/tan-alex/qe-pipeline/issues
 Encoding: UTF-8
 LazyData: true
 Depends: R (>= 4.0.0)
@@ -15,12 +22,11 @@ Imports:
     dplyr,
     stringr,
     pdftools,
-    rENA,
     data.table,
     magrittr,
+    nleqslv,
     tibble,
     readr,
-    readtext,
     rvest,
     officer,
     tools,
@@ -28,5 +34,15 @@ Imports:
     writexl,
     openxlsx,
     shiny,
+    shinydashboard,
+    shinyjs,
     DT
+Suggests:
+    rENA,
+    testthat (>= 3.0.0),
+    knitr,
+    rmarkdown,
+    withr
+Config/testthat/edition: 3
+VignetteBuilder: knitr
 RoxygenNote: 7.3.2

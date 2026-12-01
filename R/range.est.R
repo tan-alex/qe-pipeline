@@ -101,7 +101,6 @@ estimate_sample_positive_count_range<-function(positive_count,sample_size,test_s
 }
 range_B<-function(B,n,N,alpha=0.05)
 {
-  N = test_size
   b_range = estimate_sample_positive_count_range(B,n,N,alpha)
   return(b_range)
 }

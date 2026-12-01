@@ -8,7 +8,7 @@
 #' estimate the required sample size that a specific metric could be
 #' different for the two groups
 
-#' @name N_Diff
+#' @name n_diff_range
 #' @param cm1 a list of integers with names TP,FP,FN and TN, contingency matrix for group1
 #' @param cm2 a list of integers with names TP,FP,FN and TN, contingency matrix for group2
 #' @param metric the name of a metric
@@ -24,10 +24,12 @@
 #' @author
 #' Zhiqiang Cai
 #' @examples
-#' N_Diff(cm1 = list(TP=50,FP = 15,N = 10,TN = 500),cm2 = list(TP = 20,FP = 20, FN = 20, TN = 200),metric="kappa",N=10000,alpha=0.05)
+#' n_diff_range(cm1 = list(TP = 50, FP = 15, FN = 10, TN = 500),
+#'              cm2 = list(TP = 20, FP = 20, FN = 20, TN = 200),
+#'              metric = "kappa", N = 10000)
 #' @export
 #'
-N_Diff<-function(cm1,cm2,metric,N, d=0.1,alpha=0.05)
+n_diff_range<-function(cm1,cm2,metric,N, d=0.1,alpha=0.05)
 {
   metrics = c("b1",
               "b2",
@@ -46,8 +48,8 @@ N_Diff<-function(cm1,cm2,metric,N, d=0.1,alpha=0.05)
   n = n1+n2
   max_N = N
   x_max = N/n
-  r1 = qestats::range_est(cm1,metric,N,alpha)
-  r2 = qestats::range_est(cm2,metric,N,alpha)
+  r1 = range_est(cm1,metric,N,alpha)
+  r2 = range_est(cm2,metric,N,alpha)
   # already diff
   if(interval_overlap(r1,r2)<d)
   {
@@ -55,8 +57,8 @@ N_Diff<-function(cm1,cm2,metric,N, d=0.1,alpha=0.05)
   }
   cm1_max = lapply(cm1,function(x) floor(x*x_max))
   cm2_max = lapply(cm2,function(x) floor(x*x_max))
-  r1 = qestats::range_est(cm1_max,metric,N,alpha)
-  r2 = qestats::range_est(cm2_max,metric,N,alpha)
+  r1 = range_est(cm1_max,metric,N,alpha)
+  r2 = range_est(cm2_max,metric,N,alpha)
   # never diff
   if(interval_overlap(r1,r2)>d)
   {
@@ -70,8 +72,8 @@ N_Diff<-function(cm1,cm2,metric,N, d=0.1,alpha=0.05)
     x_mid = (left+right)/2
     cm1_mid = lapply(cm1,function(x) floor(x*x_mid))
     cm2_mid = lapply(cm2,function(x) floor(x*x_mid))
-    r1 = qestats::range_est(cm1_mid,metric,N,alpha)
-    r2 = qestats::range_est(cm2_mid,metric,N,alpha)
+    r1 = range_est(cm1_mid,metric,N,alpha)
+    r2 = range_est(cm2_mid,metric,N,alpha)
     # no overlap
     if(interval_overlap(r1,r2)<d)
     {
