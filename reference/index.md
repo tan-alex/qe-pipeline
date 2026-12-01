@@ -18,6 +18,17 @@
 - [`evaluate_regex_hits()`](https://tan-alex.github.io/qe-pipeline/reference/evaluate_regex_hits.md)
   : Evaluate Regex Hits for Each Code
 
+## Classifier
+
+- [`label_sample()`](https://tan-alex.github.io/qe-pipeline/reference/label_sample.md)
+  : Pre-label a sample of lines with GPT
+- [`train_classifier()`](https://tan-alex.github.io/qe-pipeline/reference/train_classifier.md)
+  : Train a BERT classifier on labeled lines
+- [`classify()`](https://tan-alex.github.io/qe-pipeline/reference/classify.md)
+  : Code data with a trained classifier
+- [`compare_codes()`](https://tan-alex.github.io/qe-pipeline/reference/compare_codes.md)
+  : Compare two sets of codes
+
 ## Parsing transcripts
 
 - [`process_files()`](https://tan-alex.github.io/qe-pipeline/reference/process_files.md)
@@ -70,6 +81,17 @@
   : Estimate p-value of a metric for from two group samples
 - [`n_diff_range()`](https://tan-alex.github.io/qe-pipeline/reference/n_diff_range.md)
   : Sample Size Estimation for Group Metric Differences
+
+## Topics and clusters
+
+- [`lda_topics()`](https://tan-alex.github.io/qe-pipeline/reference/lda_topics.md)
+  : Find topics with LDA
+- [`describe_topics()`](https://tan-alex.github.io/qe-pipeline/reference/describe_topics.md)
+  : Describe LDA topics as text
+- [`cluster_units()`](https://tan-alex.github.io/qe-pipeline/reference/cluster_units.md)
+  : Cluster ENA units with k-means
+- [`plot_clusters()`](https://tan-alex.github.io/qe-pipeline/reference/plot_clusters.md)
+  : Plot clustered ENA units in 3D
 
 ## ENA and app
 

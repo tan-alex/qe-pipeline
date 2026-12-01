@@ -21,7 +21,7 @@
 
     <a class="navbar-brand me-2" href="index.html">QEPipeline</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -51,7 +51,7 @@
 <p><a href="https://github.com/tan-alex/qe-pipeline/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/tan-alex/qe-pipeline/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></a></p>
 <p><strong>QEPipeline</strong> is an R package that automates qualitative coding for Quantitative Ethnography. It is meant for people with little experience in qualitative coding, and makes it quick to analyze focus group interviews, customer feedback and similar text.</p>
 <p>It uses GPT to: - <strong>Parse</strong> interview transcripts into a table with one row per speaker turn. - <strong>Summarize context</strong> from any documentation about the data. - <strong>Draft a codebook</strong> of qualitative codes for the data and research questions. - <strong>Draft regexes</strong> for each code, which are then applied to code the data.</p>
-<p>It also includes: - <strong>Sampling statistics</strong> for checking codes against a human rater (from Shaffer &amp; Cai’s <em>Perfect Sampling</em>). - <strong>ENA support</strong>, including moving nodes onto a circle after a means rotation. - <strong>A Shiny app</strong> that covers drafting and applying regexes, sample size calculations, code validation and plausibility checks.</p>
+<p>It also includes: - <strong>An optional BERT classifier</strong> trained on GPT pre-labels that a person has corrected, as an alternative to regexes. - <strong>Sampling statistics</strong> for checking codes against a human rater (from Shaffer &amp; Cai’s <em>Perfect Sampling</em>). - <strong>LDA topic modeling</strong> for exploring the data before drafting a codebook. - <strong>ENA support</strong>, including k-means clustering of units and moving nodes onto a circle after a means rotation. - <strong>A Shiny app</strong> that covers drafting and applying regexes, sample size calculations, code validation and plausibility checks.</p>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
