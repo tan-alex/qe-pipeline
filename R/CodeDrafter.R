@@ -12,15 +12,15 @@
 #'        (If you wish to use a previously saved codebook for further editing, supply its path here.)
 #'        If not provided, GPT will generate the codebook from scratch.
 #' @param output_file A character string specifying the output Excel file name for the generated codebook.
-#'        Default is "CodebookExample.xlsx".
+#'        Default is "codebook.xlsx".
 #'
 #' @return A data frame containing the codebook with columns "code" and "definition".
 #' @export
 brainstorm_codes <- function(file_path,
                              text_column,
                              context,
-                             codebook_file,
-                             output_file) {
+                             codebook_file = NULL,
+                             output_file = "codebook.xlsx") {
   data <- readr::read_csv(file_path)
   # Sample up to 5 lines randomly to keep the prompt short.
   sample_lines <- paste(sample(data[[text_column]], min(5, nrow(data)), replace = FALSE), collapse = "\n")
@@ -46,10 +46,9 @@ brainstorm_codes <- function(file_path,
     "\n--- Sample Text ---\n", sample_lines, "\n--- End Sample Text ---",
     "\nContext:", context,
     "\n\nBased on the sample text and the context provided, generate a codebook of no more than 10, ideally 5-8 potential qualitative binary codes for the dataset.",
-    " The codebook must be in the form of an R named list where each name is a code and its value is a definition.",
+    " Return the codebook as a JSON object where each key is a code and its value is a definition.",
     " The definitions must be specific to the data, context, and potential research questions; do not provide generic definitions.",
-    " IMPORTANT: Output ONLY the R named list in the following strict format (with no extra commentary):",
-    "\nlist(\"Code1\" = \"Definition for Code1\", \"Code2\" = \"Definition for Code2\", ...)",
+    " Example: {\"Code1\": \"Definition for Code1\", \"Code2\": \"Definition for Code2\"}",
     sep = "\n"
   )
 
@@ -61,36 +60,14 @@ brainstorm_codes <- function(file_path,
     prompt <- paste(prompt, "\n\nStarting codebook:\n", existing_cb, sep = "")
   }
 
-  response <- call_gpt(prompt)
   message("GPT Prompt:\n", prompt)
-  message("GPT Response:\n", response)
-
-  # Extract the list(...) structure from GPT's output
-  match <- stringr::str_extract(response, "list\\([\\s\\S]*\\)")
-  if (is.na(match) || trimws(match) == "") {
-    stop("Failed to extract codebook list from GPT response. Please check the prompt and output.")
-  }
-  match <- trimws(match)
-  match <- gsub("^\\s*list\\(", "list(", match)
-  match <- gsub("\\)\\s*$", ")", match)
-
-  codebook <- tryCatch({
-    eval(parse(text = match))
-  }, error = function(e) {
-    stop("Error evaluating codebook dictionary: ", e$message)
-  })
-
-  names(codebook) <- trimws(names(codebook))
-  codebook <- codebook[nzchar(names(codebook))]
-
-  if (!is.list(codebook) || is.null(names(codebook)) || any(names(codebook) == "")) {
-    stop("Parsed codebook dictionary is invalid: missing or empty names.")
-  }
+  codebook <- call_gpt_json(prompt)
+  if (length(codebook) == 0) stop("GPT returned an empty codebook.")
 
   # Convert the named list to a data frame with columns "code" and "definition"
   codebook_df <- data.frame(
     code = names(codebook),
-    definition = unlist(codebook),
+    definition = vapply(codebook, paste, "", collapse = " "),
     stringsAsFactors = FALSE
   )
 

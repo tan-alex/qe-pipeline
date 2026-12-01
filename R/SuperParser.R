@@ -19,7 +19,7 @@ detect_document_structure <- function(sample_text) {
     "\n\nDocument sample:\n", sample_text
   )
 
-  response <- call_gpt(prompt)
+  response <- call_gpt(prompt, json = TRUE)
 
   # Parse GPT's JSON response
   rules <- jsonlite::fromJSON(response)
@@ -113,4 +113,15 @@ process_pdfs_dynamic <- function(folder_path, output_file) {
   all_data <- dplyr::bind_rows(parsed_data)
   readr::write_csv(all_data, output_file)
   print(paste("Data successfully parsed and saved to", output_file))
+}
+
+# Splits a header like "GROUP A. HOUSTON, 11:00 AM, ENGLISH" into group, location and language.
+parse_intro_line <- function(line) {
+  parts <- trimws(strsplit(line, ",")[[1]])
+  head <- trimws(strsplit(parts[1], "\\.")[[1]])
+  list(
+    Group = head[1],
+    Location = if (length(head) > 1) head[2] else NA_character_,
+    Language = parts[length(parts)]
+  )
 }

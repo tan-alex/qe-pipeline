@@ -4,14 +4,30 @@
 \alias{call_gpt}
 \title{Call the GPT API}
 \usage{
-call_gpt(prompt)
+call_gpt(
+  prompt,
+  model = getOption("qepipeline.model", "gpt-4o"),
+  base_url = getOption("qepipeline.base_url", "https://api.openai.com/v1"),
+  json = FALSE,
+  temperature = NULL
+)
 }
 \arguments{
 \item{prompt}{A string containing the user's prompt.}
+
+\item{model}{The model name.}
+
+\item{base_url}{The API base URL.}
+
+\item{json}{If TRUE, ask the model to return a JSON object.}
+
+\item{temperature}{Sampling temperature.}
 }
 \value{
 A string with the API response.
 }
 \description{
-Sends a prompt to the GPT-4 API using the stored API key and returns the assistant's reply.
+Sends a prompt to an OpenAI-compatible chat completions API and returns the reply.
+The model and endpoint default to the `qepipeline.model` and `qepipeline.base_url`
+options, so any OpenAI-compatible provider can be used.
 }

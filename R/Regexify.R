@@ -38,62 +38,17 @@ get_regex_patterns <- function(codes, data, few_shot_examples, desired_regex_cou
     "\n2: Ensure that different codes do not share the same regexes.",
     "\n3: Do not output null values or keys with empty regex lists.",
     "\n4 (IMPORTANT): Regexes should not overfit; prefer general singular keywords over hyperspecific phrases.",
-    "\n5 (IMPORTANT): Output ONLY an R named list in the following strict format with no extra commentary:",
-    "\nlist(\"Code1\" = \"Regex1\", \"Code2\" = \"Regex2\", ...)",
+    "\n5 (IMPORTANT): Output ONLY a JSON object where each key is a code and its value is an array of regexes:",
+    "\n{\"Code1\": [\"regex1\", \"regex2\"], \"Code2\": [\"regex3\"]}",
     "\n\nHere are some few-shot examples of correctly coded text snippets:\n\n",
     few_shot_text,
-    "\n\nNow generate the regex patterns using a temperature of", temperature, ".",
     sep = "\n"
   )
 
-  response <- call_gpt(prompt)
   message("GPT Prompt:\n", prompt)
-  message("GPT Response:\n", response)
-
-  # Use the helper function to extract the first balanced list
-  match <- extract_balanced_list(response)
-  if (is.na(match) || trimws(match) == "") {
-    stop("Failed to extract a balanced regex list from GPT response. Please check the prompt and output.")
-  }
-
-  match <- trimws(match)
-  match <- gsub("^\\s*list\\(", "list(", match)
-  match <- gsub("\\)\\s*$", ")", match)
-
-  result <- tryCatch({
-    eval(parse(text = match))
-  }, error = function(e) {
-    stop("Error evaluating regex dictionary: ", e$message)
-  })
-
-  names(result) <- trimws(names(result))
-  result <- result[nzchar(names(result))]
-
-  if (!is.list(result) || is.null(names(result)) || any(names(result) == "")) {
-    stop("Parsed regex dictionary is invalid: missing or empty names.")
-  }
-
-  return(result)
-}
-
-extract_balanced_list <- function(text) {
-  start <- regexpr("list\\(", text)
-  if (start == -1) return(NA)
-  count <- 0
-  pos <- start
-  n <- nchar(text)
-  for (i in seq(start, n)) {
-    char <- substr(text, i, i)
-    if (char == "(") {
-      count <- count + 1
-    } else if (char == ")") {
-      count <- count - 1
-      if (count == 0) {
-        return(substr(text, start, i))
-      }
-    }
-  }
-  return(NA)
+  result <- call_gpt_json(prompt, temperature = temperature)
+  if (length(result) == 0) stop("GPT returned an empty regex dictionary.")
+  result
 }
 
 load_predefined_examples <- function() {

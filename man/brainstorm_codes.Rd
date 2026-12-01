@@ -4,7 +4,13 @@
 \alias{brainstorm_codes}
 \title{Brainstorm Qualitative Codes for Epistemic Network Analysis (Codebook Output)}
 \usage{
-brainstorm_codes(file_path, text_column, context, codebook_file, output_file)
+brainstorm_codes(
+  file_path,
+  text_column,
+  context,
+  codebook_file = NULL,
+  output_file = "codebook.xlsx"
+)
 }
 \arguments{
 \item{file_path}{A character string specifying the path to the CSV file containing the text data.}
@@ -18,7 +24,7 @@ brainstorm_codes(file_path, text_column, context, codebook_file, output_file)
 If not provided, GPT will generate the codebook from scratch.}
 
 \item{output_file}{A character string specifying the output Excel file name for the generated codebook.
-Default is "CodebookExample.xlsx".}
+Default is "codebook.xlsx".}
 }
 \value{
 A data frame containing the codebook with columns "code" and "definition".
