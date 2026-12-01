@@ -107,6 +107,10 @@ ena_set <- ena(data = readr::read_csv("coded_data.csv"),
 - **Customization:** Users can manually edit the regex dictionary (saved as a JSON file) if needed.
 - **License:** This package is distributed under the GPL-3 license.
 
+## Authors
+
+Alexander Tan, with contributions from [ashiqwisc](https://github.com/ashiqwisc).
+
 ## License
 
 QE-Pipeline is licensed under GPL-3. See the [LICENSE](LICENSE) file for details.
