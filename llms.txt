@@ -14,12 +14,10 @@ and research questions. - **Draft regexes** for each code, which are
 then applied to code the data.
 
 It also includes: - **Sampling statistics** for checking codes against a
-human rater (from Shaffer & Cai’s *Perfect Sampling*). - **LDA topic
-modeling** for exploring the data before drafting a codebook. - **ENA
-support**, including k-means clustering of units and moving nodes onto a
-circle after a means rotation. - **A Shiny app** that covers drafting
-and applying regexes, sample size calculations, code validation and
-plausibility checks.
+human rater (from Shaffer & Cai’s *Perfect Sampling*). - **ENA
+support**, including moving nodes onto a circle after a means
+rotation. - **A Shiny app** that covers drafting and applying regexes,
+sample size calculations, code validation and plausibility checks.
 
 ## Installation
 
@@ -157,17 +155,6 @@ GPL-3. See [LICENSE](https://tan-alex.github.io/qe-pipeline/LICENSE).
   : Estimate p-value of a metric for from two group samples
 - [`n_diff_range()`](https://tan-alex.github.io/qe-pipeline/reference/n_diff_range.md)
   : Sample Size Estimation for Group Metric Differences
-
-## Topics and clusters
-
-- [`lda_topics()`](https://tan-alex.github.io/qe-pipeline/reference/lda_topics.md)
-  : Find topics with LDA
-- [`describe_topics()`](https://tan-alex.github.io/qe-pipeline/reference/describe_topics.md)
-  : Describe LDA topics as text
-- [`cluster_units()`](https://tan-alex.github.io/qe-pipeline/reference/cluster_units.md)
-  : Cluster ENA units with k-means
-- [`plot_clusters()`](https://tan-alex.github.io/qe-pipeline/reference/plot_clusters.md)
-  : Plot clustered ENA units in 3D
 
 ## ENA and app
 

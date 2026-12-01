@@ -12,11 +12,9 @@
 <url><loc>https://tan-alex.github.io/qe-pipeline/reference/brainstorm_codes.html</loc></url>
 <url><loc>https://tan-alex.github.io/qe-pipeline/reference/calculate_metrics.html</loc></url>
 <url><loc>https://tan-alex.github.io/qe-pipeline/reference/call_gpt.html</loc></url>
-<url><loc>https://tan-alex.github.io/qe-pipeline/reference/cluster_units.html</loc></url>
 <url><loc>https://tan-alex.github.io/qe-pipeline/reference/contextify.html</loc></url>
 <url><loc>https://tan-alex.github.io/qe-pipeline/reference/derive.html</loc></url>
 <url><loc>https://tan-alex.github.io/qe-pipeline/reference/derive_nle.html</loc></url>
-<url><loc>https://tan-alex.github.io/qe-pipeline/reference/describe_topics.html</loc></url>
 <url><loc>https://tan-alex.github.io/qe-pipeline/reference/detect_document_structure.html</loc></url>
 <url><loc>https://tan-alex.github.io/qe-pipeline/reference/df.html</loc></url>
 <url><loc>https://tan-alex.github.io/qe-pipeline/reference/draft_regexes.html</loc></url>
@@ -25,14 +23,12 @@
 <url><loc>https://tan-alex.github.io/qe-pipeline/reference/extract_text_from_pdf_dynamic.html</loc></url>
 <url><loc>https://tan-alex.github.io/qe-pipeline/reference/hyper_range.html</loc></url>
 <url><loc>https://tan-alex.github.io/qe-pipeline/reference/index.html</loc></url>
-<url><loc>https://tan-alex.github.io/qe-pipeline/reference/lda_topics.html</loc></url>
 <url><loc>https://tan-alex.github.io/qe-pipeline/reference/metric_range.html</loc></url>
 <url><loc>https://tan-alex.github.io/qe-pipeline/reference/metrics_range.html</loc></url>
 <url><loc>https://tan-alex.github.io/qe-pipeline/reference/move_nodes_to_unit_circle_vertically.html</loc></url>
 <url><loc>https://tan-alex.github.io/qe-pipeline/reference/n_diff_range.html</loc></url>
 <url><loc>https://tan-alex.github.io/qe-pipeline/reference/p_diff.html</loc></url>
 <url><loc>https://tan-alex.github.io/qe-pipeline/reference/parse_title.html</loc></url>
-<url><loc>https://tan-alex.github.io/qe-pipeline/reference/plot_clusters.html</loc></url>
 <url><loc>https://tan-alex.github.io/qe-pipeline/reference/process_files.html</loc></url>
 <url><loc>https://tan-alex.github.io/qe-pipeline/reference/process_pdfs_dynamic.html</loc></url>
 <url><loc>https://tan-alex.github.io/qe-pipeline/reference/ps_est_kappa.html</loc></url>

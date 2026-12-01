@@ -71,17 +71,6 @@
 - [`n_diff_range()`](https://tan-alex.github.io/qe-pipeline/reference/n_diff_range.md)
   : Sample Size Estimation for Group Metric Differences
 
-## Topics and clusters
-
-- [`lda_topics()`](https://tan-alex.github.io/qe-pipeline/reference/lda_topics.md)
-  : Find topics with LDA
-- [`describe_topics()`](https://tan-alex.github.io/qe-pipeline/reference/describe_topics.md)
-  : Describe LDA topics as text
-- [`cluster_units()`](https://tan-alex.github.io/qe-pipeline/reference/cluster_units.md)
-  : Cluster ENA units with k-means
-- [`plot_clusters()`](https://tan-alex.github.io/qe-pipeline/reference/plot_clusters.md)
-  : Plot clustered ENA units in 3D
-
 ## ENA and app
 
 - [`move_nodes_to_unit_circle_vertically()`](https://tan-alex.github.io/qe-pipeline/reference/move_nodes_to_unit_circle_vertically.md)

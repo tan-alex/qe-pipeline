@@ -14,12 +14,10 @@ and research questions. - **Draft regexes** for each code, which are
 then applied to code the data.
 
 It also includes: - **Sampling statistics** for checking codes against a
-human rater (from Shaffer & Cai’s *Perfect Sampling*). - **LDA topic
-modeling** for exploring the data before drafting a codebook. - **ENA
-support**, including k-means clustering of units and moving nodes onto a
-circle after a means rotation. - **A Shiny app** that covers drafting
-and applying regexes, sample size calculations, code validation and
-plausibility checks.
+human rater (from Shaffer & Cai’s *Perfect Sampling*). - **ENA
+support**, including moving nodes onto a circle after a means
+rotation. - **A Shiny app** that covers drafting and applying regexes,
+sample size calculations, code validation and plausibility checks.
 
 ## Installation
 

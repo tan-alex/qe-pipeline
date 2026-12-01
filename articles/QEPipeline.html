@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">QEPipeline</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -71,29 +71,13 @@ below except the GPT steps runs offline.</p>
 <span><span class="va">codebook_file</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">dir</span>, <span class="st">"codebook.xlsx"</span><span class="op">)</span></span>
 <span><span class="va">regex_file</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">dir</span>, <span class="st">"regex_list.xlsx"</span><span class="op">)</span></span></code></pre></div>
 <div class="section level2">
-<h2 id="look-for-topics">1. Look for topics<a class="anchor" aria-label="anchor" href="#look-for-topics"></a>
-</h2>
-<p>An LDA topic model gives a quick sense of what the data is about.
-<code><a href="../reference/describe_topics.html">describe_topics()</a></code> turns the topics into text that can be
-added to the context for GPT.</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">topics</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/lda_topics.html">lda_topics</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="va">data_file</span><span class="op">)</span>, <span class="st">"text"</span>, k <span class="op">=</span> <span class="fl">5</span>, seed <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="fu"><a href="../reference/describe_topics.html">describe_topics</a></span><span class="op">(</span><span class="va">topics</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Topics found with LDA:</span></span>
-<span><span class="co">#&gt; Topic 1: good, one, rom, nicd, also, safety, interval, yes, use, can</span></span>
-<span><span class="co">#&gt; Topic 2: best, payload, just, one, agility, recharge, agree, well, nicd, cost</span></span>
-<span><span class="co">#&gt; Topic 3: prototypes, think, will, payload, can, safety, recharge, yes, material, agility</span></span>
-<span><span class="co">#&gt; Topic 4: think, rom, notebook, safety, agree, batch, sensor, like, power, design</span></span>
-<span><span class="co">#&gt; Topic 5: agility, think, best, prototypes, payload, actuator, one, like, design, recharge</span></span></code></pre></div>
-</div>
-<div class="section level2">
-<h2 id="draft-a-codebook-and-regexes-with-gpt">2. Draft a codebook and regexes with GPT<a class="anchor" aria-label="anchor" href="#draft-a-codebook-and-regexes-with-gpt"></a>
+<h2 id="draft-a-codebook-and-regexes-with-gpt">1. Draft a codebook and regexes with GPT<a class="anchor" aria-label="anchor" href="#draft-a-codebook-and-regexes-with-gpt"></a>
 </h2>
 <p>These steps call the OpenAI API, so they need a key. Any
 OpenAI-compatible endpoint works through the
 <code>qepipeline.model</code> and <code>qepipeline.base_url</code>
 options.</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/set_api_key.html">set_api_key</a></span><span class="op">(</span><span class="st">"YOUR_KEY"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">options</a></span><span class="op">(</span>qepipeline.model <span class="op">=</span> <span class="st">"gpt-4o"</span><span class="op">)</span></span>
 <span></span>
@@ -111,7 +95,7 @@ options.</p>
 <span><span class="op">)</span></span></code></pre></div>
 <p>Review both files before moving on. The codebook and regex list used
 below are the ones GPT drafted for this data.</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">readxl</span><span class="fu">::</span><span class="fu"><a href="https://readxl.tidyverse.org/reference/read_excel.html" class="external-link">read_excel</a></span><span class="op">(</span><span class="va">codebook_file</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 7 × 2</span></span></span>
 <span><span class="co">#&gt;   code                  definition                                              </span></span>
@@ -135,9 +119,9 @@ below are the ones GPT drafted for this data.</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> CommunicationWithTeam ^I agree</span></span></code></pre></div>
 </div>
 <div class="section level2">
-<h2 id="code-the-data">3. Code the data<a class="anchor" aria-label="anchor" href="#code-the-data"></a>
+<h2 id="code-the-data">2. Code the data<a class="anchor" aria-label="anchor" href="#code-the-data"></a>
 </h2>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">coded</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/apply_regexes.html">apply_regexes</a></span><span class="op">(</span><span class="va">data_file</span>, <span class="st">"text"</span>, <span class="va">regex_file</span>, output_file <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempfile</a></span><span class="op">(</span>fileext <span class="op">=</span> <span class="st">".xlsx"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Warning: One or more parsing issues, call `problems()` on your data frame for details,</span></span>
 <span><span class="co">#&gt; e.g.:</span></span>
@@ -160,16 +144,16 @@ below are the ones GPT drafted for this data.</p>
 <span><span class="co">#&gt; ProblemSolving               ProblemSolving 0.004707113</span></span>
 <span><span class="co">#&gt; TechnicalDiscussion     TechnicalDiscussion 0.017520921</span></span>
 <span><span class="co">#&gt; UtilizingResources       UtilizingResources 0.003138075</span></span>
-<span><span class="co">#&gt; Coded data saved to '/tmp/RtmpZGUpGn/file1cd476dae87f.xlsx'.</span></span></code></pre></div>
+<span><span class="co">#&gt; Coded data saved to '/tmp/RtmpbYXVOP/file1d536563bc2b.xlsx'.</span></span></code></pre></div>
 </div>
 <div class="section level2">
-<h2 id="check-the-codes">4. Check the codes<a class="anchor" aria-label="anchor" href="#check-the-codes"></a>
+<h2 id="check-the-codes">3. Check the codes<a class="anchor" aria-label="anchor" href="#check-the-codes"></a>
 </h2>
 <p>Before trusting a code, a person should rate a sample of lines.
 <code><a href="../reference/derive.html">derive()</a></code> shows what the error rates you will accept mean
 for precision, recall and kappa, and <code><a href="../reference/ps_kappa.html">ps_kappa()</a></code> gives the
 sample size needed to show kappa is above a threshold.</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">base_rate</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">coded</span><span class="op">$</span><span class="va">DesignProcess</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/derive.html">derive</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>b1 <span class="op">=</span> <span class="va">base_rate</span>, FDR <span class="op">=</span> <span class="fl">0.05</span>, FOR <span class="op">=</span> <span class="fl">0.05</span><span class="op">)</span><span class="op">)</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"precision"</span>, <span class="st">"recall"</span>, <span class="st">"kappa"</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="co">#&gt; $precision</span></span>
@@ -193,12 +177,12 @@ sample size needed to show kappa is above a threshold.</p>
 itself.</p>
 </div>
 <div class="section level2">
-<h2 id="epistemic-network-analysis">5. Epistemic Network Analysis<a class="anchor" aria-label="anchor" href="#epistemic-network-analysis"></a>
+<h2 id="epistemic-network-analysis">4. Epistemic Network Analysis<a class="anchor" aria-label="anchor" href="#epistemic-network-analysis"></a>
 </h2>
 <p>Build an ENA model with a means rotation between the two game
 conditions, then move the nodes onto a circle so the vertical spread is
 easier to read.</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">codes</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="fu">readxl</span><span class="fu">::</span><span class="fu"><a href="https://readxl.tidyverse.org/reference/read_excel.html" class="external-link">read_excel</a></span><span class="op">(</span><span class="va">regex_file</span><span class="op">)</span><span class="op">$</span><span class="va">code</span><span class="op">)</span></span>
 <span><span class="va">coded</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span><span class="va">coded</span><span class="op">)</span></span>
 <span></span>
@@ -217,7 +201,7 @@ easier to read.</p>
 <span>  <span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span><span class="va">set</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/move_nodes_to_unit_circle_vertically.html">move_nodes_to_unit_circle_vertically</a></span><span class="op">(</span><span class="va">set</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">nodes</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span><span class="va">set</span><span class="op">$</span><span class="va">rotation</span><span class="op">$</span><span class="va">nodes</span><span class="op">)</span></span>
 <span><span class="va">units</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span><span class="va">set</span><span class="op">$</span><span class="va">model</span><span class="op">$</span><span class="va">centroids</span><span class="op">)</span></span>
 <span><span class="va">first</span> <span class="op">&lt;-</span> <span class="va">set</span><span class="op">$</span><span class="va">meta.data</span><span class="op">$</span><span class="va">Condition</span> <span class="op">==</span> <span class="st">"FirstGame"</span></span>
@@ -230,26 +214,9 @@ easier to read.</p>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/text.html" class="external-link">text</a></span><span class="op">(</span><span class="va">nodes</span><span class="op">$</span><span class="va">MR1</span>, <span class="va">nodes</span><span class="op">$</span><span class="va">SVD2</span>, <span class="va">nodes</span><span class="op">$</span><span class="va">code</span>, pos <span class="op">=</span> <span class="fl">3</span>, cex <span class="op">=</span> <span class="fl">0.7</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/points.html" class="external-link">points</a></span><span class="op">(</span><span class="va">units</span><span class="op">$</span><span class="va">MR1</span> <span class="op">*</span> <span class="va">scale</span>, <span class="va">units</span><span class="op">$</span><span class="va">SVD2</span> <span class="op">*</span> <span class="va">scale</span>, col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="va">first</span>, <span class="st">"red"</span>, <span class="st">"blue"</span><span class="op">)</span>, cex <span class="op">=</span> <span class="fl">0.6</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/legend.html" class="external-link">legend</a></span><span class="op">(</span><span class="st">"bottomright"</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"First game"</span>, <span class="st">"Second game"</span><span class="op">)</span>, col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"red"</span>, <span class="st">"blue"</span><span class="op">)</span>, pch <span class="op">=</span> <span class="fl">1</span>, bty <span class="op">=</span> <span class="st">"n"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="QEPipeline_files/figure-html/unnamed-chunk-9-1.png" class="r-plt" alt="" width="576"></p>
+<p><img src="QEPipeline_files/figure-html/unnamed-chunk-8-1.png" class="r-plt" alt="" width="576"></p>
 <p>Centroids are scaled up to the size of the circle so both fit on one
 plot.</p>
-</div>
-<div class="section level2">
-<h2 id="cluster-the-units">6. Cluster the units<a class="anchor" aria-label="anchor" href="#cluster-the-units"></a>
-</h2>
-<p><code><a href="../reference/cluster_units.html">cluster_units()</a></code> runs k-means on each unit’s connection
-weights (or on its position in the ENA space), and
-<code><a href="../reference/plot_clusters.html">plot_clusters()</a></code> shows the result in 3D.</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">clusters</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/cluster_units.html">cluster_units</a></span><span class="op">(</span><span class="va">set</span>, k <span class="op">=</span> <span class="fl">2</span>, seed <span class="op">=</span> <span class="fl">123</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">clusters</span><span class="op">$</span><span class="va">Condition</span>, <span class="va">clusters</span><span class="op">$</span><span class="va">cluster</span><span class="op">)</span></span>
-<span><span class="co">#&gt;             </span></span>
-<span><span class="co">#&gt;               1  2</span></span>
-<span><span class="co">#&gt;   FirstGame  14 12</span></span>
-<span><span class="co">#&gt;   SecondGame 18  4</span></span></code></pre></div>
-<p>To add the clusters to your own metadata, join on the unit columns,
-e.g.
-<code>merge(metadata, clusters[c("UserName", "cluster")], by = "UserName")</code>.</p>
 </div>
 <div class="section level2">
 <h2 id="parsing-your-own-transcripts">Parsing your own transcripts<a class="anchor" aria-label="anchor" href="#parsing-your-own-transcripts"></a>

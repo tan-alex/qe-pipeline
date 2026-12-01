@@ -16,25 +16,7 @@ codebook_file <- file.path(dir, "codebook.xlsx")
 regex_file <- file.path(dir, "regex_list.xlsx")
 ```
 
-## 1. Look for topics
-
-An LDA topic model gives a quick sense of what the data is about.
-[`describe_topics()`](https://tan-alex.github.io/qe-pipeline/reference/describe_topics.md)
-turns the topics into text that can be added to the context for GPT.
-
-``` r
-
-topics <- lda_topics(read.csv(data_file), "text", k = 5, seed = 1)
-cat(describe_topics(topics))
-#> Topics found with LDA:
-#> Topic 1: good, one, rom, nicd, also, safety, interval, yes, use, can
-#> Topic 2: best, payload, just, one, agility, recharge, agree, well, nicd, cost
-#> Topic 3: prototypes, think, will, payload, can, safety, recharge, yes, material, agility
-#> Topic 4: think, rom, notebook, safety, agree, batch, sensor, like, power, design
-#> Topic 5: agility, think, best, prototypes, payload, actuator, one, like, design, recharge
-```
-
-## 2. Draft a codebook and regexes with GPT
+## 1. Draft a codebook and regexes with GPT
 
 These steps call the OpenAI API, so they need a key. Any
 OpenAI-compatible endpoint works through the `qepipeline.model` and
@@ -87,7 +69,7 @@ head(readxl::read_excel(regex_file))
 #> 6 CommunicationWithTeam ^I agree
 ```
 
-## 3. Code the data
+## 2. Code the data
 
 ``` r
 
@@ -113,10 +95,10 @@ coded <- apply_regexes(data_file, "text", regex_file, output_file = tempfile(fil
 #> ProblemSolving               ProblemSolving 0.004707113
 #> TechnicalDiscussion     TechnicalDiscussion 0.017520921
 #> UtilizingResources       UtilizingResources 0.003138075
-#> Coded data saved to '/tmp/RtmpZGUpGn/file1cd476dae87f.xlsx'.
+#> Coded data saved to '/tmp/RtmpbYXVOP/file1d536563bc2b.xlsx'.
 ```
 
-## 4. Check the codes
+## 3. Check the codes
 
 Before trusting a code, a person should rate a sample of lines.
 [`derive()`](https://tan-alex.github.io/qe-pipeline/reference/derive.md)
@@ -151,7 +133,7 @@ ps_kappa(0.65, base_rate)
 [`run_app()`](https://tan-alex.github.io/qe-pipeline/reference/run_app.md)
 opens a Shiny app for doing the rating itself.
 
-## 5. Epistemic Network Analysis
+## 4. Epistemic Network Analysis
 
 Build an ENA model with a means rotation between the two game
 conditions, then move the nodes onto a circle so the vertical spread is
@@ -195,31 +177,10 @@ points(units$MR1 * scale, units$SVD2 * scale, col = ifelse(first, "red", "blue")
 legend("bottomright", c("First game", "Second game"), col = c("red", "blue"), pch = 1, bty = "n")
 ```
 
-![](QEPipeline_files/figure-html/unnamed-chunk-9-1.png)
+![](QEPipeline_files/figure-html/unnamed-chunk-8-1.png)
 
 Centroids are scaled up to the size of the circle so both fit on one
 plot.
-
-## 6. Cluster the units
-
-[`cluster_units()`](https://tan-alex.github.io/qe-pipeline/reference/cluster_units.md)
-runs k-means on each unit’s connection weights (or on its position in
-the ENA space), and
-[`plot_clusters()`](https://tan-alex.github.io/qe-pipeline/reference/plot_clusters.md)
-shows the result in 3D.
-
-``` r
-
-clusters <- cluster_units(set, k = 2, seed = 123)
-table(clusters$Condition, clusters$cluster)
-#>             
-#>               1  2
-#>   FirstGame  14 12
-#>   SecondGame 18  4
-```
-
-To add the clusters to your own metadata, join on the unit columns, e.g.
-`merge(metadata, clusters[c("UserName", "cluster")], by = "UserName")`.
 
 ## Parsing your own transcripts
 
