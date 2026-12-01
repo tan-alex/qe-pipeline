@@ -1,0 +1,12 @@
+{
+  "1. Location/Place Reference": ["\\b([a-zA-Z'-]+(\\s|,|\\.|!|\\?))*\\b(in|at|from|to)\\b([a-zA-Z'-]+(\\s|,|\\.|!|\\?))*\\b"],
+  "2. Education Mentioned": ["\\b(school|graduate|education|studying|university|college)\\b"],
+  "3. Language Usage": ["\\b(languages?|bilingual|English|Spanish|accent)\\b"],
+  "4. Discrimination/Prejudice Mentioned": ["\\b(discrimination|stereotype|prejudice)\\b"],
+  "5. Family Discussion": ["\\b(brothers?|sisters?|mother|father|family)\\b"],
+  "6. Cultural Identity": ["\\b(Americans?|Latinos?|Hispanics?|whites?|Latin quality)\\b"],
+  "7. Employment Mentioned": ["\\b(job|employ|unemployment|work)\\b"],
+  "8. Community Participation": ["\\b(community|neighbors?)\\b"],
+  "9. Social Relationships": ["\\b(friends?|co-workers?|relationships?|interactions?|boyfriends?|girlfriends?|husbands?|wives?)\\b"],
+  "10. Experiences of Migrant Adaptation": ["\\b(immigrant|adapted|changed|integrated|migrated|adjust|acceptance)\\b"]
+}

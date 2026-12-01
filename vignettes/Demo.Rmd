@@ -1,0 +1,89 @@
+# 0: SETUP
+Note: steps 1 and 2 are only necessary if you have unparsed interview data in document form. If you are using RSdata.csv, specify that as your datafile and skip straight to step 3.
+```{r}
+# Moving forward, we'll be using RSdata.csv and its human-coded counterpart, RSdata_Labels.csv.
+
+# TODO: Implement new shiny app which assumes the user has successfully parsed data. Thus focuses on two functionalities: 1: Given a codebook and context, generate regexes for each code. 2: Given an xlsx of regexes, applies them to the data. Contains a selector for whether the user has a codebook and wants regexes, or has regexes and wants to apply them.
+
+# Optional: Testing platform that writes to an excel: coded data with additional columns for each code listing the specific regexes from that code that hit that line (text, code 1, regexes for code 1, code 2, ... etc). Compare to human-coded RSData and conditionally highlight mismatches.
+
+library(QEPipeline)
+
+datadir = "../inst/extdata/FocusGroup" # Where you want the parser to aggregate and parse files
+datafile = "../inst/extdata/RescuShell/RSdata.csv" # Where you want to write your parsed data
+textcol = "text" # The name of the text column in datafile
+```
+
+# 1: GENERATE CONTEXT
+if you do not have a document describing your data, you may simply write the context string variable manually e.g. for RSdata:
+context <- "This is a simulated engineering design project where novice Engineering students learn the basic processes of engineering design. They are building a robotic exoskeleton for rescue workers trying to satisfy the design requirements of internal consultants at the company across a range of performance outcomes."
+```{r}
+# Pass context file into context summarizer
+context <- QEPipeline::contextify("../inst/extdata/FocusGroup/29601-descriptioncitation.html")
+writeLines(context, "context.txt")
+```
+
+# 2: PARSE DATA
+takes a folder of documents (pdf) and parses into xlsx.
+```{r}
+# Pass focus group data into parser.
+QEPipeline::process_pdfs(datadir, datafile, " – ", 3) 
+# There should now be a file named as your datafile specifies.
+```
+
+# 3: GENERATE CODEBOOK
+outputs brainstormed_codes.txt. You may manually edit this file before proceeding.
+```{r}
+# Pass parser output into code drafter
+# Read the context file into a vector of lines
+# context_lines <- readLines("context.txt")
+# context <- paste(context_lines, collapse = "\n")
+
+context = "The data is chat logs collected from a virtual internship called RescuShell. In RescuShell, students design the bottom half of an exoskeleton suit for rescue workers. With access to resources such as internal technical documents, background research, and realistic research reports, students learn about the inputs involved in designing exoskeletons. Using an internal design space, students develop and test design hypotheses. In addition to the design constraints, students must also balance the competing requests of a number of internal consultants who each have a stake in the outcome of the prototypes. We are interested in exploring the differences in communication behaviors of students."
+QEPipeline::brainstorm_codes(datafile, textcol, context, codebook_file = NULL, output_file = "CodebookExample.xlsx")
+```
+
+# 4: GENERATE REGEXES
+Drafts a dictionary of regex patterns using GPT. This will read your data, look at your codes, optionally load few-shot examples, and generate a set of regexes that it then saves to "regex_dict.txt".
+```{r}
+QEPipeline::draft_regexes(
+  file_path         = datafile,
+  text_column       = textcol,
+  codebook_file        = "../inst/extdata/RescuShell/RS_Sample_Codebook.xlsx",
+  dictionary_file   = "RegexListExample.xlsx",
+  few_shot_file     = NULL,
+  desired_regex_count = 10,
+  context           = context,
+  temperature       = 0.7
+)
+```
+
+# 5: CODE DATA
+Review regex_dict.json to make sure the regexes make sense. Edit as you see fit with your qualitative knowledge of the data. This will then apply the regexes to binary code the data.
+```{r}
+QEPipeline::apply_regexes(
+  file_path       = datafile,
+  text_column     = textcol,
+  dictionary_file = "RegexListExample.xlsx",
+  output_file     = "RS_GPT_Coded.xlsx"
+)
+```
+Your dataset should now have additional columns for each code (0/1).
+
+#6: EPISTEMIC NETWORK ANALYSIS
+```{r}
+# Load the regex dictionary from JSON
+codes <- names(eval(parse(text = paste(readLines("regex_dict.txt"), collapse = "\n"))))
+
+# Create the ENA set using the keys from regex_dict.json as codes
+set <- rENA::ena(
+  data = readr::read_csv("coded_data.csv"),
+  codes = codes,
+  units = c("Title", "Speaker"),
+  conversation = c("Title"), 
+  window.size.back = 4
+)
+
+
+print(set$plots)
+```

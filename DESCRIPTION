@@ -1,0 +1,32 @@
+Package: QEPipeline
+Type: Package
+Title: Qualitative Epistemic Network Analysis Pipeline
+Version: 1.0.0
+Author: Your Name [aut, cre]
+Maintainer: Your Name <your.email@example.com>
+Description: A comprehensive toolkit for qualitative coding, regex generation, and application using GPT integration. Supports data parsing, codebook creation, regex dictionary generation, and application within a Shiny app framework for Epistemic Network Analysis (ENA).
+License: MIT + file LICENSE
+Encoding: UTF-8
+LazyData: true
+Depends: R (>= 4.0.0)
+Imports:
+    httr,
+    jsonlite,
+    dplyr,
+    stringr,
+    pdftools,
+    rENA,
+    data.table,
+    magrittr,
+    tibble,
+    readr,
+    readtext,
+    rvest,
+    officer,
+    tools,
+    readxl,
+    writexl,
+    openxlsx,
+    shiny,
+    DT
+RoxygenNote: 7.3.2

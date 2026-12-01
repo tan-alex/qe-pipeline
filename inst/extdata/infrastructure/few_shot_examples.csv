@@ -1,0 +1,11 @@
+text,codes,relevant regexes
+"""My friends bring me joy.""","Happiness, Socialization","friend, joy"
+"""The bible plays a big role in my household.""","Religion, Family","bible, household"
+"""Healthcare for all is a human right and Congress should fund it.""","Morality, Public Policy","human right, congress"
+"""Tech is a very male-dominated field. Being the only woman, I am often excluded or put in uncomfortable situations.""","Discrimination, Gender","excluded, woman"
+"""My teacher encouraged me to pursue STEM.""",Mentorship,teacher
+"""I grew up in a bilingual household and have a multicultural background.""","Language, Identity","bilingual, background"
+"""From the Chatanooga River fire to the PFAS crisis today, unregulated manufacturing has always threatened our waterways.""",Environment,waterways
+"""As an African, my family always taught me bad stereotypes about Black Americans and to separate ourselves from them.""","Racism, Exclusion","stereotypes, separate"
+"""The charity club on campus has done a lot to help the locals.""",Community,"locals, club"
+"""We collectively agreed to go on strike that weekend. We had each others' backs.""",Solidarity,"collectively, strike"

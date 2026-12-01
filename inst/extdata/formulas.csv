@@ -1,0 +1,3 @@
+input_type,tp_formula,fp_formula,fn_formula
+"tp,fp,fn",tp,fp,fn
+"tp,fp,tn",tp ,fp ,1-tp-fp-tn

@@ -1,0 +1,30 @@
+/* File: inst/shiny/www/styles.css */
+
+/* File: inst/shiny/www/styles.css */
+
+/* Reduce the height of input elements */
+input, .shiny-input-container {
+  margin-bottom: 5px;
+  padding: 5px;
+}
+
+/* Adjust the height of slider inputs */
+.irs-bar, .irs-bar-edge, .irs-single, .irs-grid-pol {
+  height: 15px;
+}
+
+/* Adjust the height of numeric input */
+input[type="number"] {
+  height: 30px;
+}
+
+
+
+.irs-slider {
+  height: 10px; /* Adjust this value as needed */
+  width: 10px;  /* Adjust this value as needed */
+}
+
+.irs {
+  height: 20px; /* Adjust this value as needed */
+}
